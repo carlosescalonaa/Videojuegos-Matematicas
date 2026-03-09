@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Las matemáticas en los videojuegos — Unidad Educativa Colegio El Caujaral</title>
+
+<style>
+:root{
+  --bg:#07060a;
+  --card:#0f1720;
+  --muted:#9aa6b2;
+  --accent:#00d4ff;
+  --accent2:#9400ff;
+  --glass: rgba(255,255,255,0.03);
+  --glass-2: rgba(255,255,255,0.02);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%; margin:0; font-family:Inter, "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial; background:linear-gradient(180deg,var(--bg),#050508 60%); color:#e6eef6; -webkit-font-smoothing:antialiased}
+.container{max-width:1200px; margin:24px auto; padding:20px}
+nav{display:flex; gap:12px; align-items:center; margin-bottom:18px; position:sticky; top:0; z-index:40}
+.brand{font-weight:800; letter-spacing:1px; font-size:18px; color:var(--accent)}
+.nav-links{margin-left:auto; display:flex; gap:8px}
+.nav-links a{color:var(--muted); text-decoration:none; padding:8px 10px; border-radius:8px}
+.nav-links a:hover{background:var(--glass); color:#fff}
+
+/* Hero */
+.hero{display:flex; gap:22px; align-items:center; background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:28px; border-radius:14px; border:1px solid rgba(255,255,255,0.03)}
+.hero .left{flex:1}
+.hero h1{margin:0; font-size:28px; color:var(--accent)}
+.hero p{margin:8px 0 0; color:var(--muted)}
+.badge{display:inline-block; padding:6px 10px; background:linear-gradient(90deg,var(--accent),var(--accent2)); border-radius:999px; color:#020617; font-weight:700; margin-top:10px}
+
+/* Grid sections */
+.grid-2{display:grid; grid-template-columns:1fr 420px; gap:20px; margin-top:20px}
+.card{background:linear-gradient(180deg,var(--card), #081018); border-radius:12px; padding:16px; border:1px solid rgba(255,255,255,0.03); box-shadow:0 6px 30px rgba(0,0,0,0.6)}
+.small{font-size:13px; color:var(--muted)}
+.section-title{color:var(--accent); margin:0 0 10px}
+
+/* Canvas styles */
+.canvas-wrap{background: #000; border-radius:10px; padding:10px; display:flex; flex-direction:column; gap:10px}
+canvas{width:100%; height:320px; display:block; border-radius:8px; background:linear-gradient(180deg,#020204,#061018)}
+
+/* controls */
+.controls{display:flex; gap:8px; flex-wrap:wrap}
+.label{font-size:12px; color:var(--muted); margin-bottom:6px}
+.row{display:flex; gap:8px; align-items:center}
+.slider{width:160px}
+
+/* list / cards */
+.list{display:grid; gap:8px}
+.kv{display:flex; justify-content:space-between; padding:8px; background:var(--glass); border-radius:8px; font-size:14px}
+
+/* footer */
+footer{margin-top:28px; text-align:center; color:var(--muted); font-size:13px}
+.team{display:flex; gap:10px; flex-wrap:wrap; margin-top:10px}
+.person{background:var(--glass-2); padding:8px 10px; border-radius:8px; font-weight:600}
+
+/* small helpers for restored sim */
+.sidebar-sim { display:flex; flex-direction:column; gap:12px; margin-top:10px; }
+.panel-sim { background: rgba(20,20,30,0.95); padding:12px; border-radius:10px; border:1px solid #333; color:#e6eef6; }
+
+/* responsive */
+@media(max-width:980px){
+  .grid-2{grid-template-columns:1fr; }
+  canvas{height:260px}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <nav>
+    <div class="brand">Unidad Educativa Colegio El Caujaral</div>
+    <div class="nav-links">
+      <a href="#intro">Inicio</a>
+      <a href="#maths">Matemáticas</a>
+      <a href="#demos">Demos</a>
+      <a href="#equipo">Equipo</a>
+      <a href="#recursos">Recursos</a>
+      <a href="#memoria">Memoria Técnica</a>
+    </div>
+  </nav>
+
+  <div class="hero card">
+    <div class="left">
+      <h1>Las matemáticas en los videojuegos</h1>
+      <p class="small">Proyecto de: <strong>Yandiel Peralta</strong>, <strong>Dariannys Suarez</strong>, <strong>Carlos Escalona</strong>, <strong>Zabdiel Castillo</strong><br>Profesor: <strong>Eliezer Palma</strong></p>
+      <div class="badge">Física · Vectores · Álgebra · Geometría · Trigonometría · IA</div>
+    </div>
+    <div style="width:360px">
+      <div class="small">Resumen rápido</div>
+      <div style="margin-top:10px; display:grid; gap:8px">
+        <div class="kv"><span>Objetivo</span><span>Mostrar cómo las matemáticas modelan videojuegos</span></div>
+        <div class="kv"><span>Lenguaje</span><span>HTML, CSS, JS (canvas)</span></div>
+        <div class="kv"><span>Incluye</span><span>Demos interactivas y explicaciones</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN GRID -->
+  <div class="grid-2" id="demos" style="margin-top:18px">
+
+    <!-- LEFT: big content area -->
+    <div>
+
+      <!-- Intro & Why -->
+      <div class="card" id="intro">
+        <h3 class="section-title">¿Por qué las matemáticas son el motor de los videojuegos?</h3>
+        <p class="small">
+          Todo en un videojuego —posición, movimiento, física, animaciones, IA y gráficos— se apoya en modelos matemáticos.
+          Esta página explora ejemplos prácticos que puedes ejecutar y modificar en tiempo real. Abajo verás demos de:
+        </p>
+        <ul class="small">
+          <li>Vectores y fuerzas</li>
+          <li>Proyectiles y movimiento parabólico</li>
+          <li>Transformaciones con matrices (rotación, escala)</li>
+          <li>Detección de colisiones</li>
+          <li>Curvas Bézier para animaciones/paths</li>
+          <li>Generación procedural simple (ruido) y azar</li>
+        </ul>
+      </div>
+
+      <!-- Vector playground -->
+      <div class="card" style="margin-top:16px">
+        <h3 class="section-title">1) Playground de Vectores</h3>
+        <p class="small">Arrastra el objetivo (círculo morado) o haz clic para aplicar un "impulso". Visualiza vector dirección, normalización y magnitud.</p>
+
+        <!-- INSTRUCCIONES: VECTORES -->
+        <div class="small">
+          <strong>Instrucciones:</strong><br>
+          • Arrastra el círculo morado para cambiar el objetivo.<br>
+          • Observa la línea blanca: representa el vector entre los objetos.<br>
+          • Presiona <b>Impulso</b> para mover el jugador.<br>
+          • Mira cómo cambian la magnitud y la dirección del vector.
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="vecCanvas" width="900" height="360"></canvas>
+
+          <div style="display:flex; gap:12px; align-items:center; justify-content:space-between">
+            <div>
+              <div class="small">Magnitud: <span id="vec-mag">0</span></div>
+              <div class="small">Dirección (norm): <span id="vec-norm">0,0</span></div>
+            </div>
+            <div class="controls">
+              <div class="row">
+                <button id="vec-reset">Reset</button>
+                <button id="vec-impulse">Impulso</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Projectile -->
+      <div class="card" style="margin-top:16px">
+        <h3 class="section-title">2) Proyectil (movimiento parabólico)</h3>
+        <p class="small">Ajusta velocidad, ángulo y gravedad. Observa la trayectoria calculada analíticamente y por simulación.</p>
+
+        <!-- INSTRUCCIONES: PROYECTIL -->
+        <div class="small">
+          <strong>Instrucciones:</strong><br>
+          • Ajusta la velocidad, el ángulo y la gravedad con los controles.<br>
+          • Presiona <b>Lanzar</b> para disparar el proyectil.<br>
+          • Observa la trayectoria parabólica que se genera.<br>
+          • La gráfica muestra cómo las matemáticas calculan el movimiento.
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="projCanvas" width="900" height="320"></canvas>
+
+          <div style="display:flex; gap:12px; margin-top:8px; align-items:center; justify-content:space-between; flex-wrap:wrap">
+            <div>
+              <div class="label">Velocidad (px/s)</div>
+              <input id="speed" class="slider" type="range" min="20" max="400" value="180">
+            </div>
+            <div>
+              <div class="label">Ángulo (°)</div>
+              <input id="angle" class="slider" type="range" min="10" max="80" value="45">
+            </div>
+            <div>
+              <div class="label">Gravedad (px/s²)</div>
+              <input id="grav" class="slider" type="range" min="50" max="1200" value="600">
+            </div>
+            <div style="min-width:140px">
+              <button id="launch">Lanzar</button>
+              <button id="proj-reset">Reset</button>
+            </div>
+            <div style="text-align:right">
+              <div class="small">Alcance estimado: <span id="range">—</span> px</div>
+              <div class="small">Altura máxima (teórica): <span id="hmax">—</span> px</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Matrix transform -->
+      <div class="card" style="margin-top:16px">
+        <h3 class="section-title">3) Transformaciones con Matrices</h3>
+        <p class="small">Aplica rotación, escala y traslación a una forma. Las matrices son la base de transformaciones 2D/3D.</p>
+
+        <!-- INSTRUCCIONES: MATRICES -->
+        <div class="small">
+          <strong>Instrucciones:</strong><br>
+          • Usa los controles para cambiar rotación, escala y posición.<br>
+          • Observa cómo la figura se transforma.<br>
+          • Estas transformaciones se calculan usando matrices matemáticas.
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="matCanvas" width="900" height="320"></canvas>
+
+          <div style="display:flex; gap:12px; align-items:center; margin-top:8px; flex-wrap:wrap">
+            <div>
+              <div class="label">Rotación (°)</div>
+              <input id="rot" class="slider" type="range" min="0" max="360" value="20">
+            </div>
+            <div>
+              <div class="label">Escala X</div>
+              <input id="sx" class="slider" type="range" min="0.2" max="3" step="0.1" value="1">
+            </div>
+            <div>
+              <div class="label">Escala Y</div>
+              <input id="sy" class="slider" type="range" min="0.2" max="3" step="0.1" value="1">
+            </div>
+            <div>
+              <div class="label">Traslación X</div>
+              <input id="tx" class="slider" type="range" min="-200" max="200" value="0">
+            </div>
+            <div>
+              <div class="label">Traslación Y</div>
+              <input id="ty" class="slider" type="range" min="-200" max="200" value="0">
+            </div>
+            <div style="min-width:240px; text-align:right">
+              <div class="small">Matriz 2x2 (rot·scale):</div>
+              <pre id="matOut" style="margin:0; color:var(--muted)"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Collision + Bezier + Procedural -->
+      <div class="card" style="margin-top:16px">
+        <h3 class="section-title">4) Colisiones · Bézier · Generación procedural</h3>
+        <p class="small">Mini demos: detección de colisión círculo-círculo (distancia), editor Bézier (arrastrable), y ruido pseudo-random para terrenos.</p>
+
+        <!-- INSTRUCCIONES: COLISION -->
+        <div class="small">
+          <strong>Instrucciones:</strong><br>
+          • Haz clic en cualquier parte del área para crear un objetivo.<br>
+          • Un proyectil será disparado automáticamente.<br>
+          • Si el proyectil toca el objetivo ocurre una colisión (se elimina).<br>
+          • Observa la lectura "Colisión" en el panel de telemetría.
+        </div>
+
+        <div style="display:grid; gap:12px">
+          <div class="canvas-wrap"><canvas id="colCanvas" width="900" height="220"></canvas>
+            <div style="display:flex; justify-content:space-between; align-items:center">
+              <div class="small">Click para generar objetivo. Distancia mostrada en tiempo real.</div>
+              <div><button id="clearCol">Limpiar</button></div>
+            </div>
+          </div>
+
+          <!-- INSTRUCCIONES: BEZIER -->
+          <div class="small">
+            <strong>Instrucciones:</strong><br>
+            • Arrastra cualquiera de los 4 puntos de control sobre la curva Bézier.<br>
+            • Pulsa <b>Animar</b> para que un marcador recorra la curva.<br>
+            • Observa cómo con 4 puntos se genera una curva suave usada para rutas y animaciones.
+          </div>
+
+          <div class="canvas-wrap"><canvas id="bezierCanvas" width="900" height="220"></canvas>
+            <div style="display:flex; justify-content:space-between; align-items:center">
+              <div class="small">Arrastra los 4 puntos de control. Pulsa "Animar" para recorrer la curva.</div>
+              <div>
+                <button id="bezAnim">Animar</button>
+                <button id="bezReset">Reset</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- INSTRUCCIONES: PROCEDURAL -->
+          <div class="small">
+            <strong>Instrucciones:</strong><br>
+            • Pulsa <b>Generar</b> para crear un terreno procedural simple.<br>
+            • Observa cómo la suma de funciones periódicas (sin/cos) produce variaciones.<br>
+            • Este método es una aproximación simple a técnicas más avanzadas (Perlin/Simplex).
+          </div>
+
+          <div class="canvas-wrap"><canvas id="procCanvas" width="900" height="160"></canvas>
+            <div style="display:flex; justify-content:space-between; align-items:center">
+              <div class="small">Generación procedural simple: ruido + parcelas. Pulsa "Generar".</div>
+              <div><button id="genTerrain">Generar</button></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- RESTO: Simulación Cinemática Integrada (CONTENIDO RESTAURADO) -->
+      <div class="card" style="margin-top:18px" id="memoria">
+        <h3 class="section-title">Simulación Cinemática Integrada (Contenido original RESTAURADO)</h3>
+        <p class="small">Aquí está la simulación extra que estaba en la versión original: cinemática con telemetría y gráficos de historial. Mantén las instrucciones para que el profe sepa qué hacer.</p>
+
+        <!-- INSTRUCCIONES: SIMULACIÓN CINEMÁTICA INTEGRADA -->
+        <div class="small">
+          <strong>Instrucciones:</strong><br>
+          • Haz click en el canvas para aplicar un salto al "jugador".<br>
+          • Pulsa el botón <b>Cámara lenta</b> para ver la simulación a x0.2.<br>
+          • Observa los valores de Energía Cinética, Velocidad y Posición en tiempo real.<br>
+          • Mira los gráficos de historial de velocidad y altura debajo del canvas.
+        </div>
+
+        <div style="display:flex; gap:20px; margin-top:12px; align-items:flex-start">
+          <div style="flex:1">
+            <div class="panel-sim">
+              <div class="sidebar-sim">
+                <div><strong>Energía Cinética (Ec):</strong> <span id="ec-val-2">0.00 J</span></div>
+                <div><strong>Vector Velocidad (v):</strong> <span id="vel-val-2">0.00 px/s</span></div>
+                <div><strong>Posición Euclidiana:</strong> <span id="pos-val-2">(0,0)</span></div>
+                <button id="slowBtn2" style="padding:8px; background:linear-gradient(90deg,var(--accent),var(--accent2)); border:none; border-radius:6px; cursor:pointer; color:#020617">CONMUTAR CÁMARA LENTA (x0.2)</button>
+              </div>
+            </div>
+          </div>
+
+          <div style="flex:3">
+            <div class="canvas-wrap">
+              <canvas id="physicsCanvas2" width="900" height="400"></canvas>
+              <div style="display:flex; gap:12px; margin-top:12px;">
+                <div class="panel-sim" style="flex:1;">
+                  <canvas id="graphVel2" width="400" height="80"></canvas>
+                  <div style="text-align:center; font-size:10px; color:var(--muted)">HISTORIAL DE VELOCIDAD (v/t)</div>
+                </div>
+                <div class="panel-sim" style="flex:1;">
+                  <canvas id="graphAcc2" width="400" height="80"></canvas>
+                  <div style="text-align:center; font-size:10px; color:var(--muted)">HISTORIAL DE ALTURA (y/t)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MEMORIA TÉCNICA ORIGINAL -->
+        <div style="background:#fff; color:#333; padding:18px; border-radius:8px; margin-top:14px; line-height:1.5;">
+          <h4>MEMORIA TÉCNICA DEL PROYECTO</h4>
+          <p><strong>Introducción:</strong> Este proyecto presenta una simulación interactiva donde se aplican conceptos de geometría analítica y física mecánica. En el desarrollo de videojuegos, las matemáticas no son solo accesorios, sino la base del motor de renderizado y lógica.</p>
+
+          <h5>1. Implementación del Movimiento</h5>
+          <p>Se utiliza el método de integración de Euler para calcular la posición de los objetos en un espacio bidimensional ℝ². Cada ciclo de actualización (60 Hz) calcula el nuevo vector de posición sumando el vector de velocidad al estado anterior.</p>
+
+          <h5>2. Detección de Colisiones mediante Geometría</h5>
+          <p>Para determinar la interacción entre el usuario y el objetivo, se aplica el <strong>Teorema de Pitágoras</strong>. Se establece un radio de influencia. Si la hipotenusa de la distancia entre centros es menor a la suma de los radios, el sistema ejecuta una función de transferencia de energía.</p>
+
+          <h5>3. Oscilación Armónica</h5>
+          <p>El objetivo implementa una función trigonométrica <em>Seno</em> para describir un movimiento armónico simple, simulando patrones de movimiento comunes en enemigos o plataformas de videojuegos clásicos.</p>
+        </div>
+
+      </div>
+      <!-- fin memoria restituida -->
+
+    </div>
+
+    <!-- RIGHT: telemetry, theory, equipo -->
+    <aside>
+
+      <div class="card">
+        <h4 class="section-title">Explicaciones rápidas</h4>
+        <div class="list small">
+          <div>
+            <strong>Vectores</strong><div class="small">Representan dirección y magnitud. v = (vx, vy)</div>
+          </div>
+          <div>
+            <strong>Matrices</strong><div class="small">Rotación: [[cos,-sin],[sin,cos]] — Multiplican coordenadas para transformar objetos.</div>
+          </div>
+          <div>
+            <strong>Movimiento</strong><div class="small">Parábola: y(t) = y0 + vy0·t + ½·g·t² — usado en proyectiles.</div>
+          </div>
+          <div>
+            <strong>Colisiones</strong><div class="small">Círculo-círculo: colisión si distancia < r1 + r2</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <h4 class="section-title">Panel de telemetría</h4>
+        <div class="small" style="display:grid; gap:8px">
+          <div class="kv"><span>Vec mag</span><span id="t-vec">—</span></div>
+          <div class="kv"><span>Proj range</span><span id="t-range">—</span></div>
+          <div class="kv"><span>Mat a11</span><span id="t-a11">—</span></div>
+          <div class="kv"><span>Colisión</span><span id="t-coll">—</span></div>
+          <div class="kv"><span>Curva t</span><span id="t-curve">—</span></div>
+        </div>
+      </div>
+
+      <div class="card" id="equipo" style="margin-top:12px">
+        <h4 class="section-title">Equipo y créditos</h4>
+        <div class="small">
+          <strong>Escuela:</strong> Unidad Educativa Colegio El Caujaral<br>
+          <strong>Profesor:</strong> Eliezer Palma
+          <div class="team" style="margin-top:8px">
+            <div class="person">Yandiel Peralta</div>
+            <div class="person">Dariannys Suarez</div>
+            <div class="person">Carlos Escalona</div>
+            <div class="person">Zabdiel Castillo</div>
+          </div>
+          <p style="margin-top:10px" class="small">Este proyecto es una demostración práctica para entender cómo las matemáticas sostienen la lógica y la estética de los videojuegos.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:12px" id="recursos">
+        <h4 class="section-title">Siguientes pasos / Recursos</h4>
+        <ol class="small">
+          <li>Estudia vectores y álgebra lineal (matrices)</li>
+          <li>Practica física básica (cinemática)</li>
+          <li>Explora algoritmos de búsqueda (A*, pathfinding)</li>
+          <li>Intenta un mini-motor con físicas simples</li>
+        </ol>
+      </div>
+
+    </aside>
+
+  </div>
+
+  <footer>
+    <div>© 2026 Unidad Educativa Colegio El Caujaral — Proyecto: Las matemáticas en los videojuegos</div>
+  </footer>
+</div>
+
+<script>
+// ----------------------------------------------------------
+// Utility: HiDPI canvas setup (reusable)
+function setupCanvas(canvas){
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const rect = canvas.getBoundingClientRect();
+  // If rect width/height are 0 (not yet laid out), use clientWidth/clientHeight as fallback
+  const width = rect.width || canvas.clientWidth || 300;
+  const height = rect.height || canvas.clientHeight || 150;
+  canvas.width = Math.round(width * dpr);
+  canvas.height = Math.round(height * dpr);
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  // store logical size for scripts
+  canvas._logicalWidth = width;
+  canvas._logicalHeight = height;
+  return ctx;
+}
+
+// Basic helpers
+const clamp = (v,a,b)=>Math.max(a,Math.min(b,v));
+const dist = (x1,y1,x2,y2)=>Math.hypot(x2-x1,y2-y1);
+const toRad = deg=>deg*Math.PI/180;
+
+// ----------------------------------------------------------
+// 1) Vector playground
+(function(){
+  const canvas = document.getElementById('vecCanvas');
+  const ctx = setupCanvas(canvas);
+  let w = canvas._logicalWidth, h = canvas._logicalHeight;
+
+  const player = {x:120, y: h/2, r:14, vx:0, vy:0, mass:1};
+  let target = {x: w-160, y: h/2, r:24};
+  let dragging=false;
+  let dragTarget=false;
+
+  function resize(){ setupCanvas(canvas); w = canvas._logicalWidth; h = canvas._logicalHeight; player.y = h/2; if(!dragging) target.y = h/2; }
+  window.addEventListener('resize', resize);
+
+  canvas.addEventListener('mousedown', e=>{
+    const rect=canvas.getBoundingClientRect();
+    const mx = e.clientX-rect.left, my=e.clientY-rect.top;
+    if(dist(mx,my,target.x,target.y) < target.r+6){ dragTarget=true; }
+    else { player.vy -= 6; } // pequeño salto/impulso
+    dragging=true;
+  });
+  window.addEventListener('mousemove', e=>{
+    if(!dragTarget) return;
+    const rect=canvas.getBoundingClientRect();
+    const mx = e.clientX-rect.left, my=e.clientY-rect.top;
+    target.x = clamp(mx, 60, w-60);
+    target.y = clamp(my, 40, h-40);
+  });
+  window.addEventListener('mouseup', ()=>{ dragging=false; dragTarget=false; });
+
+  document.getElementById('vec-reset').addEventListener('click', ()=>{
+    player.x=120; player.y=h/2; player.vx=0; player.vy=0; target.x=w-160; target.y=h/2;
+  });
+  document.getElementById('vec-impulse').addEventListener('click', ()=>{ player.vx += 3; });
+
+  function step(){
+    // simple physics friction
+    player.vx *= 0.995; player.vy += 0.5; // gravity
+    player.x += player.vx; player.y += player.vy;
+    // floor/ceil
+    if(player.y + player.r > h){ player.y = h - player.r; player.vy *= -0.6; }
+    if(player.x + player.r > w){ player.x = w - player.r; player.vx *= -0.9; }
+    if(player.x - player.r < 0){ player.x = player.r; player.vx *= -0.9; }
+
+    // vector
+    const vx = target.x - player.x, vy = target.y - player.y;
+    const mag = Math.hypot(vx,vy);
+    const nx = mag ? (vx/mag).toFixed(3) : 0;
+    const ny = mag ? (vy/mag).toFixed(3) : 0;
+    document.getElementById('vec-mag').innerText = mag.toFixed(2);
+    document.getElementById('vec-norm').innerText = `${nx}, ${ny}`;
+    document.getElementById('t-vec').innerText = mag.toFixed(2);
+
+    draw(vx,vy,mag);
+    requestAnimationFrame(step);
+  }
+
+  function draw(vx,vy,mag){
+    ctx.clearRect(0,0,canvas._logicalWidth, canvas._logicalHeight);
+    // grid
+    ctx.strokeStyle = 'rgba(255,255,255,0.03)';
+    for(let i=0;i<canvas._logicalWidth;i+=40){ ctx.beginPath(); ctx.moveTo(i,0); ctx.lineTo(i,canvas._logicalHeight); ctx.stroke(); }
+    for(let j=0;j<canvas._logicalHeight;j+=40){ ctx.beginPath(); ctx.moveTo(0,j); ctx.lineTo(canvas._logicalWidth,j); ctx.stroke(); }
+
+    // target
+    ctx.beginPath(); ctx.fillStyle = 'rgba(148,0,255,0.9)'; ctx.arc(target.x,target.y,target.r,0,Math.PI*2); ctx.fill();
+
+    // player
+    ctx.beginPath(); ctx.fillStyle = '#00d4ff'; ctx.arc(player.x,player.y,player.r,0,Math.PI*2); ctx.fill();
+
+    // vector arrow
+    ctx.beginPath(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.moveTo(player.x,player.y);
+    ctx.lineTo(target.x, target.y); ctx.stroke();
+
+    // arrow head
+    const ang = Math.atan2(vy,vx);
+    const ah = 12;
+    ctx.beginPath(); ctx.moveTo(target.x, target.y);
+    ctx.lineTo(target.x - ah*Math.cos(ang-0.3), target.y - ah*Math.sin(ang-0.3));
+    ctx.lineTo(target.x - ah*Math.cos(ang+0.3), target.y - ah*Math.sin(ang+0.3));
+    ctx.closePath(); ctx.fillStyle = '#fff'; ctx.fill();
+
+    // annotations
+    ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.font = '12px monospace';
+    ctx.fillText(`|v| = ${mag.toFixed(2)}`, 12, 16);
+  }
+
+  requestAnimationFrame(step);
+})();
+
+// ----------------------------------------------------------
+// 2) Projectile simulator
+(function(){
+  const canvas = document.getElementById('projCanvas');
+  const ctx = setupCanvas(canvas);
+  const speedSlider = document.getElementById('speed');
+  const angleSlider = document.getElementById('angle');
+  const gravSlider = document.getElementById('grav');
+  const launchBtn = document.getElementById('launch');
+  const resetBtn = document.getElementById('proj-reset');
+  const rangeOut = document.getElementById('range');
+  const hmaxOut = document.getElementById('hmax');
+  const tRange = document.getElementById('t-range');
+
+  let w = canvas._logicalWidth, h = canvas._logicalHeight;
+  let launched=false;
+  let t=0, traj=[];
+
+  function computeRange(v,ang,g){
+    // range R = (v^2 * sin(2θ)) / g
+    return (v*v*Math.sin(2*ang))/g;
+  }
+  function computeHmax(v,ang,g){
+    return (v*v*Math.pow(Math.sin(ang),2)) / (2*g);
+  }
+
+  function drawTraj(){
+    ctx.clearRect(0,0,canvas._logicalWidth, canvas._logicalHeight);
+    // ground
+    ctx.fillStyle='#022'; ctx.fillRect(0,h-20, canvas._logicalWidth, 20);
+
+    // draw computed parabola (analytic) scaled
+    const v = parseFloat(speedSlider.value);
+    const ang = toRad(parseFloat(angleSlider.value));
+    const g = parseFloat(gravSlider.value);
+    const R = computeRange(v,ang,g);
+    const H = computeHmax(v,ang,g);
+    rangeOut.innerText = R.toFixed(1);
+    hmaxOut.innerText = H.toFixed(1);
+    tRange.innerText = R.toFixed(1);
+
+    // scale to canvas; origin left-bottom
+    const scale = Math.min((canvas._logicalWidth-60)/Math.max(1,R), 1.2);
+    ctx.strokeStyle = '#00d4ff'; ctx.lineWidth=2; ctx.beginPath();
+    for(let xx=0; xx<=R; xx+=Math.max(1,R/200)){
+      const tt = xx/(v*Math.cos(ang));
+      const x = 30 + xx * scale;
+      const y = (h-30) - ( (v*Math.sin(ang))*tt - 0.5*g*tt*tt ) * scale;
+      if(xx===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+    }
+    ctx.stroke();
+
+    // draw simulated points
+    ctx.fillStyle = '#fff';
+    for(const p of traj){
+      ctx.beginPath(); ctx.arc(30 + p.x*scale, (h-30) - p.y*scale, 4,0,Math.PI*2); ctx.fill();
+    }
+  }
+
+  function simulateLaunch(){
+    const v = parseFloat(speedSlider.value);
+    const ang = toRad(parseFloat(angleSlider.value));
+    const g = parseFloat(gravSlider.value);
+    traj = [];
+    let dt = 0.016;
+    let vx = v*Math.cos(ang), vy = v*Math.sin(ang);
+    let px=0, py=0;
+    for(let i=0;i<500;i++){
+      px += vx*dt; py += vy*dt - 0.5*g*dt*dt;
+      vy -= g*dt;
+      if(py<0) break;
+      traj.push({x:px, y:py});
+    }
+  }
+
+  launchBtn.addEventListener('click', ()=>{
+    simulateLaunch();
+    drawTraj();
+  });
+  resetBtn.addEventListener('click', ()=>{
+    traj=[]; ctx.clearRect(0,0,canvas._logicalWidth, canvas._logicalHeight);
+  });
+
+  // live preview while sliders move
+  [speedSlider, angleSlider, gravSlider].forEach(s=>s.addEventListener('input', drawTraj));
+  drawTraj();
+})();
+
+// ----------------------------------------------------------
+// 3) Matrix transforms
+(function(){
+  const canvas = document.getElementById('matCanvas');
+  const ctx = setupCanvas(canvas);
+
+  const rot = document.getElementById('rot');
+  const sx = document.getElementById('sx');
+  const sy = document.getElementById('sy');
+  const tx = document.getElementById('tx');
+  const ty = document.getElementById('ty');
+  const matOut = document.getElementById('matOut');
+
+  function draw(){
+    ctx.clearRect(0,0,canvas._logicalWidth, canvas._logicalHeight);
+    const w = canvas._logicalWidth, h = canvas._logicalHeight;
+    // base square points centered at origin
+    const shape = [ {x:-60,y:-40},{x:60,y:-40},{x:60,y:40},{x:-60,y:40} ];
+
+    const angle = toRad(parseFloat(rot.value));
+    const a = Math.cos(angle)*parseFloat(sx.value);
+    const b = -Math.sin(angle)*parseFloat(sy.value);
+    const c = Math.sin(angle)*parseFloat(sx.value);
+    const d = Math.cos(angle)*parseFloat(sy.value);
+    const txv = parseFloat(tx.value), tyv = parseFloat(ty.value);
+
+    matOut.innerText = `[ ${a.toFixed(3)} ${b.toFixed(3)} ]\n[ ${c.toFixed(3)} ${d.toFixed(3)} ]\ntranslate: (${txv.toFixed(1)}, ${tyv.toFixed(1)})`;
+    document.getElementById('t-a11').innerText = a.toFixed(3);
+
+    // draw axes
+    ctx.strokeStyle='rgba(255,255,255,0.06)';
+    ctx.beginPath(); ctx.moveTo(w/2,0); ctx.lineTo(w/2,h); ctx.moveTo(0,h/2); ctx.lineTo(w,h/2); ctx.stroke();
+
+    // draw transformed shape
+    ctx.fillStyle = 'rgba(148,0,255,0.9)'; ctx.beginPath();
+    shape.forEach((p,i)=>{
+      const x = p.x*a + p.y*b + (w/2 + txv);
+      const y = p.x*c + p.y*d + (h/2 + tyv);
+      if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+    });
+    ctx.closePath(); ctx.fill();
+
+    // original outline for comparison
+    ctx.strokeStyle='#00d4ff'; ctx.lineWidth=1.5; ctx.beginPath();
+    shape.forEach((p,i)=>{
+      const x = p.x + 60 + 20, y = p.y + 60 + 20; // small offset to show original
+      if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+    }); ctx.closePath(); ctx.stroke();
+  }
+
+  [rot,sx,sy,tx,ty].forEach(i=>i.addEventListener('input', draw));
+  draw();
+})();
+
+// ----------------------------------------------------------
+// 4) Collision, Bézier and Procedural
+(function(){
+  // collision canvas
+  const colCanvas = document.getElementById('colCanvas');
+  const colCtx = setupCanvas(colCanvas);
+  let bullets = [];
+  let targets = [];
+  function drawCol(){
+    colCtx.clearRect(0,0,colCanvas._logicalWidth,colCanvas._logicalHeight);
+    // draw bullets
+    colCtx.fillStyle = '#00d4ff';
+    bullets.forEach(b=>{ colCtx.beginPath(); colCtx.arc(b.x,b.y,b.r,0,Math.PI*2); colCtx.fill(); b.x += b.vx; b.y += b.vy; });
+    // draw targets
+    colCtx.fillStyle = 'rgba(148,0,255,0.9)';
+    for(let t of targets){ colCtx.beginPath(); colCtx.arc(t.x,t.y,t.r,0,Math.PI*2); colCtx.fill(); }
+
+    // collision detection
+    let hit=false;
+    for(let i=targets.length-1;i>=0;i--){
+      for(let j=bullets.length-1;j>=0;j--){
+        if(dist(targets[i].x,targets[i].y, bullets[j].x, bullets[j].y) < targets[i].r + bullets[j].r){
+          // remove both
+          targets.splice(i,1); bullets.splice(j,1); hit=true; break;
+        }
+      }
+    }
+    document.getElementById('t-coll').innerText = hit ? 'Sí' : 'No';
+    requestAnimationFrame(drawCol);
+  }
+  colCanvas.addEventListener('click', e=>{
+    const r = colCanvas.getBoundingClientRect();
+    const x = e.clientX - r.left, y = e.clientY - r.top;
+    // generate target
+    targets.push({x,y,r:18});
+    // shoot a bullet from left side
+    bullets.push({x:20,y:colCanvas._logicalHeight/2, r:6, vx:4 + Math.random()*2, vy:(y-colCanvas._logicalHeight/2)/60});
+  });
+  document.getElementById('clearCol').addEventListener('click', ()=>{ targets=[]; bullets=[]; });
+  drawCol();
+
+  // Bézier editor
+  const bezCanvas = document.getElementById('bezierCanvas');
+  const bezCtx = setupCanvas(bezCanvas);
+  let cp = [ {x:80,y:120}, {x:240,y:20}, {x:480,y:220}, {x:720,y:120} ];
+  let dragging=-1;
+  let animT = 0, animating=false;
+
+  function drawBezier(){
+    bezCtx.clearRect(0,0,bezCanvas._logicalWidth, bezCanvas._logicalHeight);
+    // curve
+    bezCtx.lineWidth=3; bezCtx.strokeStyle='#00d4ff'; bezCtx.beginPath();
+    for(let t=0;t<=1;t+=0.01){
+      const p = cubic(t,cp);
+      if(t===0) bezCtx.moveTo(p.x,p.y); else bezCtx.lineTo(p.x,p.y);
+    }
+    bezCtx.stroke();
+
+    // control polygon
+    bezCtx.strokeStyle='rgba(255,255,255,0.12)'; bezCtx.beginPath();
+    bezCtx.moveTo(cp[0].x,cp[0].y); for(let i=1;i<cp.length;i++) bezCtx.lineTo(cp[i].x,cp[i].y); bezCtx.stroke();
+
+    // control points
+    for(let i=0;i<cp.length;i++){
+      bezCtx.beginPath(); bezCtx.fillStyle = (i===0||i===3)?'#00d4ff':'rgba(148,0,255,0.9)'; bezCtx.arc(cp[i].x,cp[i].y,8,0,Math.PI*2); bezCtx.fill();
+    }
+
+    // animation marker
+    if(animating){
+      animT += 0.005;
+      if(animT>1){ animT=0; animating=false; document.getElementById('bezAnim').innerText='Animar'; }
+      const p = cubic(animT,cp);
+      bezCtx.beginPath(); bezCtx.fillStyle='yellow'; bezCtx.arc(p.x,p.y,6,0,Math.PI*2); bezCtx.fill();
+      document.getElementById('t-curve').innerText = animT.toFixed(2);
+    }
+    requestAnimationFrame(drawBezier);
+  }
+
+  function cubic(t, pts){
+    const u=1-t;
+    const x = u*u*u*pts[0].x + 3*u*u*t*pts[1].x + 3*u*t*t*pts[2].x + t*t*t*pts[3].x;
+    const y = u*u*u*pts[0].y + 3*u*u*t*pts[1].y + 3*u*t*t*pts[2].y + t*t*t*pts[3].y;
+    return {x,y};
+  }
+
+  bezCanvas.addEventListener('mousedown', e=>{
+    const r = bezCanvas.getBoundingClientRect(); const mx = e.clientX-r.left, my = e.clientY-r.top;
+    for(let i=0;i<cp.length;i++){
+      if(dist(mx,my,cp[i].x,cp[i].y) < 10){ dragging=i; break; }
+    }
+  });
+  window.addEventListener('mousemove', e=>{
+    if(dragging<0) return;
+    const r = bezCanvas.getBoundingClientRect(); const mx = e.clientX-r.left, my = e.clientY-r.top;
+    cp[dragging].x = clamp(mx, 10, bezCanvas._logicalWidth-10);
+    cp[dragging].y = clamp(my, 10, bezCanvas._logicalHeight-10);
+  });
+  window.addEventListener('mouseup', ()=>{ dragging=-1; });
+
+  document.getElementById('bezAnim').addEventListener('click', function(){
+    animating = !animating; animT = 0; this.innerText = animating ? 'Parar' : 'Animar';
+  });
+  document.getElementById('bezReset').addEventListener('click', ()=>{
+    cp = [ {x:80,y:120}, {x:240,y:20}, {x:480,y:220}, {x:720,y:120} ];
+  });
+  drawBezier();
+
+  // procedural simple terrain
+  const procCanvas = document.getElementById('procCanvas');
+  const procCtx = setupCanvas(procCanvas);
+
+  function genTerrain(){
+    procCtx.clearRect(0,0,procCanvas._logicalWidth, procCanvas._logicalHeight);
+    const w = procCanvas._logicalWidth, h = procCanvas._logicalHeight;
+    // pseudo-noise: sum of sin waves (cheap)
+    procCtx.beginPath(); procCtx.moveTo(0,h);
+    for(let x=0;x<w;x++){
+      let y = 0;
+      y += Math.sin(x*0.01 + Math.random()*10) * 15;
+      y += Math.sin(x*0.03) * 25;
+      y += Math.cos(x*0.007) * 10;
+      const yy = h/2 + y;
+      procCtx.lineTo(x, yy);
+    }
+    procCtx.lineTo(w,h); procCtx.closePath();
+    procCtx.fillStyle = 'rgba(4,80,40,0.95)'; procCtx.fill();
+  }
+  document.getElementById('genTerrain').addEventListener('click', genTerrain);
+  genTerrain();
+})();
+
+// ----------------------------------------------------------
+// 5) Simulación Cinemática Integrada (RESTAURADA, original)
+(function(){
+  // elements
+  const canvas = document.getElementById("physicsCanvas2");
+  const ctx = setupCanvas(canvas);
+  const gVelCtx = setupCanvas(document.getElementById("graphVel2"));
+  const gAccCtx = setupCanvas(document.getElementById("graphAcc2"));
+  // for gVelCtx/gAccCtx we will draw using their contexts but respecting logical sizes
+  const gVelCtx2 = gVelCtx; // same ref
+  const gAccCtx2 = gAccCtx;
+
+  // simulation state (variables renamed to avoid conflicts)
+  let player = { x: 100, y: 300, vx: 5, vy: 0, r: 18, mass: 1.5 };
+  let target = { x: 700, y: 300, base_y: 300, r: 30 };
+  let timeScale = 1;
+  let timer = 0;
+  let historyV = [];
+  let historyY = [];
+
+  // helper to get logical width/height
+  function cw(canvasEl){ return canvasEl._logicalWidth || canvasEl.clientWidth || 800; }
+  function ch(canvasEl){ return canvasEl._logicalHeight || canvasEl.clientHeight || 400; }
+
+  document.getElementById("slowBtn2").addEventListener("click", () => {
+    timeScale = timeScale === 1 ? 0.2 : 1;
+  });
+
+  function updateSim2() {
+    timer += 0.05 * timeScale;
+
+    // objetivo: movimiento senoidal
+    target.y = target.base_y + Math.sin(timer * 1.2) * 180;
+
+    // gravedad
+    player.vy += 0.6 * timeScale;
+
+    player.x += player.vx * timeScale;
+    player.y += player.vy * timeScale;
+
+    // límites y rebotes
+    const height = ch(canvas);
+    const width = cw(canvas);
+    if (player.y + player.r > height) {
+      player.y = height - player.r;
+      player.vy *= -0.75;
+    }
+    if (player.x + player.r > width || player.x - player.r < 0) {
+      player.vx *= -1;
+    }
+
+    // telemetría
+    let dx = target.x - player.x;
+    let dy = target.y - player.y;
+    let distance = Math.sqrt(dx*dx + dy*dy);
+    let kineticEnergy = 0.5 * player.mass * Math.pow(Math.abs(player.vx) + Math.abs(player.vy), 2);
+
+    document.getElementById("ec-val-2").innerText = kineticEnergy.toFixed(2) + " J";
+    document.getElementById("vel-val-2").innerText = Math.abs(player.vy).toFixed(2) + " px/s";
+    document.getElementById("pos-val-2").innerText = `(${Math.round(player.x)}, ${Math.round(player.y)})`;
+
+    // history
+    historyV.push(player.vy);
+    historyY.push(player.y / 6);
+    if(historyV.length > 100) { historyV.shift(); historyY.shift(); }
+
+    // colisión: si choca, se reubica el objetivo
+    if (distance < player.r + target.r) {
+      target.x = Math.random() * (width - 200) + 100;
+      target.base_y = Math.random() * (height - 200) + 100;
+    }
+
+    drawSim2(dx, dy, distance);
+    drawGraphs2();
+    requestAnimationFrame(updateSim2);
+  }
+
+  function drawGraphs2(){
+    // velocidad
+    const gw = cw(document.getElementById("graphVel2")), gh = ch(document.getElementById("graphVel2"));
+    gVelCtx2.clearRect(0,0,gw,gh);
+    gVelCtx2.strokeStyle = "#00d4ff";
+    gVelCtx2.beginPath();
+    historyV.forEach((v, i) => {
+      const x = i * (gw / 100);
+      const y = gh/2 + v;
+      if(i===0) gVelCtx2.moveTo(x,y); else gVelCtx2.lineTo(x,y);
+    });
+    gVelCtx2.stroke();
+
+    // altura
+    const gw2 = cw(document.getElementById("graphAcc2")), gh2 = ch(document.getElementById("graphAcc2"));
+    gAccCtx2.clearRect(0,0,gw2,gh2);
+    gAccCtx2.strokeStyle = "#9400ff";
+    gAccCtx2.beginPath();
+    historyY.forEach((y, i) => {
+      const x = i * (gw2 / 100);
+      const yy = gh2 - y;
+      if(i===0) gAccCtx2.moveTo(x,yy); else gAccCtx2.lineTo(x,yy);
+    });
+    gAccCtx2.stroke();
+  }
+
+  function drawSim2(dx, dy, dist) {
+    const width = cw(canvas), height = ch(canvas);
+    ctx.clearRect(0, 0, width, height);
+
+    // grid
+    ctx.strokeStyle = "#111";
+    ctx.lineWidth = 1;
+    for(let i=0; i<width; i+=50) { ctx.beginPath(); ctx.moveTo(i,0); ctx.lineTo(i,height); ctx.stroke(); }
+    for(let i=0; i<height; i+=50) { ctx.beginPath(); ctx.moveTo(0,i); ctx.lineTo(width,i); ctx.stroke(); }
+
+    // triángulo aproximado (visual)
+    ctx.lineWidth = 2;
+    ctx.setLineDash([5,5]);
+    ctx.strokeStyle = "rgba(255,255,255,0.12)";
+    ctx.strokeRect(player.x, player.y, dx, dy);
+    ctx.setLineDash([]);
+
+    // hipotenusa
+    ctx.beginPath(); ctx.moveTo(player.x, player.y); ctx.lineTo(target.x, target.y);
+    ctx.strokeStyle = "#00d4ff"; ctx.stroke();
+
+    // objetivo
+    ctx.shadowBlur = 20; ctx.shadowColor = "#9400ff";
+    ctx.fillStyle = "#9400ff";
+    ctx.beginPath(); ctx.arc(target.x, target.y, target.r, 0, Math.PI*2); ctx.fill();
+
+    // jugador
+    ctx.shadowColor = "#00d4ff";
+    ctx.fillStyle = "#fff";
+    ctx.beginPath(); ctx.arc(player.x, player.y, player.r, 0, Math.PI*2); ctx.fill();
+    ctx.shadowBlur = 0;
+
+    // etiquetas
+    ctx.fillStyle = "#00d4ff";
+    ctx.font = "12px monospace";
+    ctx.fillText(`Δx: ${Math.round(dx)}`, player.x + dx/2, Math.max(12, player.y - 10));
+    ctx.fillText(`Δy: ${Math.round(dy)}`, target.x + 10, player.y + dy/2);
+  }
+
+  // interaction: click to jump
+  canvas.addEventListener("mousedown", () => { player.vy = -14; });
+
+  // initialize logical sizes for graphs/canvas (ensure correct)
+  setupCanvas(document.getElementById("graphVel2"));
+  setupCanvas(document.getElementById("graphAcc2"));
+  setupCanvas(canvas);
+
+  // start
+  requestAnimationFrame(updateSim2);
+
+})();
+
+// End of scripts
+</script>
+
+</body>
+</html>
